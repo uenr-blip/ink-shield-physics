@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#050912" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>一笔画防线 · Ink Shield</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-o3gDMDMl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CVOPvL8f.css">
+</head>
+<body style="background-image:linear-gradient(rgba(4,8,16,0.52),rgba(4,8,16,0.78)),url('./ui/bg_0.jpg');background-size:cover;background-position:center;">
+  <div id="game-shell">
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="stage3d"></canvas>
+    <canvas id="fg-canvas"></canvas>
+
+    <!-- In-Game Minimalist HUD -->
+    <header id="hud-top" class="hidden">
+      <div class="hud-row">
+        <button id="btn-home" class="icon-btn" title="选关">⌂</button>
+        <div class="lvl-info">
+          <div id="hud-title" class="hud-title">第一阵 · 初画墨穹</div>
+          <div class="ink-bar-wrap">
+            <div id="ink-fill"></div>
+            <div id="ink-star-mark">★</div>
+            <span id="ink-lbl">墨汁 100%</span>
+          </div>
+        </div>
+        <div class="hud-actions">
+          <button id="btn-hint" class="icon-btn" title="破阵锦囊">💡</button>
+          <button id="btn-reset" class="icon-btn" title="重画">↺</button>
+          <button id="btn-sound" class="icon-btn" title="音效">律</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Countdown Shield Pill -->
+    <div id="timer-pill" class="hidden">坚守 5.0s</div>
+
+    <!-- Bottom Level Tip -->
+    <div id="tip-bar" class="hidden">单指一笔画墨盾，松手即化刚体御敌！</div>
+
+    <!-- Airy Lobby & 12-Level Campaign Overlay -->
+    <div id="lobby-overlay" class="overlay">
+      <div class="lobby-stack">
+        <img src="./ui/g09_logo.png" class="lobby-logo" alt="一笔画防线" />
+        <div id="lobby-stars" class="stars-pill">G09 · 单指手绘物理护盾 · ★ 0 / 36</div>
+
+        <!-- 4 Calligraphy Brush Skins -->
+        <div class="skin-row" id="skin-row"></div>
+
+        <!-- 12-Level Compact Grid -->
+        <div id="level-grid" class="level-grid"></div>
+
+        <button id="btn-continue" class="cta-brush" style="background-image:url('./ui/g09_cta_red.png')">执 笔 护 阵</button>
+      </div>
+    </div>
+
+    <!-- Win / Fail Overlay -->
+    <div id="result-overlay" class="overlay hidden">
+      <div class="result-card">
+        <div id="res-kicker" class="res-kicker">阵 法 稳 固 · 妖 群 退 散</div>
+        <div id="res-stars" class="res-stars">★★★</div>
+        <div id="res-title" class="res-title">破阵成功！</div>
+        <div id="res-sub" class="res-sub"></div>
+        <div class="res-btns">
+          <button id="btn-res-retry" class="pill-btn">↺ 重画本阵</button>
+          <button id="btn-res-lobby" class="pill-btn">⌂ 十二阵图</button>
+        </div>
+        <button id="btn-res-next" class="cta-brush small" style="background-image:url('./ui/g09_cta_red.png')">下 一 阵</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
